@@ -200,35 +200,42 @@ export default function SuperAdminDashboard() {
                   <UserIcon className="w-5 h-5 text-primary" /> المستخدمين المسجلين
                 </h3>
                 <div className="grid gap-3">
-                  {usersList?.filter((u: any) => u.id !== user.id && u.role !== 'customer').map((u: any) => (
-                    <div key={u.id} className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-100 shadow-sm">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-primary font-bold">
-                          {u.name[0]}
+                  {usersList?.filter((u: any) => u.id !== user.id).map((u: any) => (
+                    <div key={u.id} className="flex flex-col p-3 bg-white rounded-lg border border-gray-100 shadow-sm gap-2">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center text-primary font-bold">
+                            {u.name[0]}
+                          </div>
+                          <div>
+                            <p className="font-bold text-gray-900">{u.name}</p>
+                            <p className="text-xs text-gray-500">{u.phone} • {
+                              u.role === 'restaurant_admin' ? 'مطعم' :
+                              u.role === 'pharmacy_admin' ? 'صيدلية' :
+                              u.role === 'supermarket_admin' ? 'سوبر ماركت' :
+                              u.role === 'delivery_admin' ? 'دليفري' : 
+                              u.role === 'customer' ? 'عميل' : u.role
+                            }</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-bold text-gray-900">{u.name}</p>
-                          <p className="text-xs text-gray-500">{u.phone} • {
-                            u.role === 'restaurant_admin' ? 'مطعم' :
-                            u.role === 'pharmacy_admin' ? 'صيدلية' :
-                            u.role === 'supermarket_admin' ? 'سوبر ماركت' :
-                            u.role === 'delivery_admin' ? 'دليفري' : u.role
-                          }</p>
-                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                          onClick={() => {
+                            if (window.confirm("هل أنت متأكد من حذف هذا الحساب نهائياً؟")) {
+                              deleteUserMutation.mutate(u.id);
+                            }
+                          }}
+                          disabled={deleteUserMutation.isPending}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
                       </div>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-red-500 hover:text-red-700 hover:bg-red-50"
-                        onClick={() => {
-                          if (window.confirm("هل أنت متأكد من حذف هذا الحساب نهائياً؟")) {
-                            deleteUserMutation.mutate(u.id);
-                          }
-                        }}
-                        disabled={deleteUserMutation.isPending}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
+                      <div className="text-xs bg-gray-50 p-2 rounded border border-dashed border-gray-200 flex justify-between items-center">
+                        <span className="text-gray-500">كلمة المرور:</span>
+                        <span className="font-mono font-bold text-primary">{u.password}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
