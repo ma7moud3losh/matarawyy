@@ -4,7 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/StatusBadge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckCircle, Truck, Clock } from "lucide-react";
+import { CheckCircle, Truck, Clock, AlertCircle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function DeliveryDashboard() {
   const { user } = useAuth();
@@ -42,6 +43,17 @@ export default function DeliveryDashboard() {
                     <div className="flex items-center gap-3 mb-2">
                       <span className="font-bold text-lg">طلب #{order.id}</span>
                       <StatusBadge status={order.status} />
+                      {(() => {
+                        const otherOrdersForSameUser = activeOrders.filter(o => o.userId === order.userId && o.id !== order.id);
+                        if (otherOrdersForSameUser.length > 0) {
+                          return (
+                            <Badge variant="destructive" className="animate-pulse">
+                              هذا العميل لديه {otherOrdersForSameUser.length + 1} طلبات حالياً
+                            </Badge>
+                          );
+                        }
+                        return null;
+                      })()}
                     </div>
                     <p className="text-sm font-bold text-gray-800">العميل: {(order as any).user?.name || "غير معروف"} ({(order as any).user?.phone || "بدون رقم"})</p>
                     <div className="bg-orange-50 p-2 rounded border border-orange-100 mb-2">
